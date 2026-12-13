@@ -1,0 +1,30 @@
+openapi: 3.0.3
+info:
+  title: Simple Express API
+  version: 1.0.0
+  description: Minimal health endpoint for the Express application.
+servers:
+  - url: /
+paths:
+  /api/health:
+    get:
+      operationId: getHealth
+      summary: Get the service health status
+      responses:
+        "200":
+          description: The service is running.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          enum:
+            - ok
